@@ -166,5 +166,9 @@
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
     "vite-tsconfig-paths": "^6.1.1"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
