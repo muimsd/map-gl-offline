@@ -213,6 +213,7 @@ Guides live in `docs/docs/guides/`. `npm run check:docs` compiles every `ts` exa
 
 - Confirm the test count, not just the exit code. Jest once printed a Watchman crash and exited 0 without running a test, so `test:ci` passes `--no-watchman`.
 - Unit tests don't cover the demo's runtime, so `npm run check:demo` (also a CI job) builds the demo and checks both tabs draw, judging rendered pixels because a blank Mapbox map logged nothing. It covers Streets and Standard at the default view, so also look at any other behaviour a bump could affect.
+- A CI job builds each app in `examples/` against the `map-gl-offline` published on npm. Bump that dependency there only after the version is published, never in the release PR, or `npm ci` fails.
 - `DEFAULT_WASM_URL` in `sqlJsLoader.ts` pins a `sql.js` version; keep it equal to the installed one.
 - `overrides` in `package.json` and `docs/package.json` force patched majors of transitive packages whose parents pin vulnerable versions. Drop an entry once the parent's own range allows a patched version. Test docs overrides on Node 20 (Netlify's version), with `DOCUSAURUS_SSG_WORKER_THREAD_COUNT=3` so the build really uses `tinypool`.
 - TypeScript 7 is blocked until `ts-jest` and `typescript-eslint` support it.

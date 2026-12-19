@@ -125,6 +125,37 @@ jobs:
       - name: Check both renderer tabs draw
         run: npm run check:demo
 
+  examples:
+    name: Build example (${{ matrix.example }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [maplibre, mapbox-gl]
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.example }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          cache-dependency-path: examples/${{ matrix.example }}/package-lock.json
+
+      # Uses the published map-gl-offline from npm, as someone copying the example would.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build example
+        run: npm run build
+
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
