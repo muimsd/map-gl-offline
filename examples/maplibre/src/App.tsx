@@ -1,9 +1,14 @@
 import { useRef, useEffect } from 'react';
-import maplibregl, { Map, NavigationControl } from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
+import { Map, NavigationControl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { OfflineMapManager, OfflineManagerControl } from 'map-gl-offline';
 import 'map-gl-offline/style.css';
 //@ts-ignore
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+// MapLibre 6 looks for its worker next to its own module, which bundling moves.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Set up RTL text plugin ONCE at module level (before any map is created)
 // This must be outside of React components to avoid multiple calls
